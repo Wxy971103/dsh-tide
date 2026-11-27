@@ -1,9 +1,9 @@
 {
-  "name": "dsh-memory",
+  "name": "dsh-tide",
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "Long-term memory for DeepSeek Harness: a durable memory base, budgeted injection, eight memory tools, and a settings page.",
+  "description": "dsh-tide — long-term memory for DeepSeek Harness: a durable memory base with git audit, budgeted per-turn injection, nine memory tools, and a settings page.",
   "exports": {
     ".": "./lib/index.js",
     "./cli": "./lib/cli.js",
@@ -31,7 +31,7 @@
     }
   },
   "bin": {
-    "dsh-memory": "./lib/cli.js"
+    "dsh-tide": "./lib/cli.js"
   },
   "scripts": {
     "test": "node --test test/smoke.test.mjs test/harness.test.mjs test/transfer.test.mjs test/api.test.mjs test/client.test.mjs"
@@ -40,7 +40,7 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "author": "dsh-memory contributors",
+  "author": "dsh-tide contributors",
   "keywords": [
     "dsh",
     "deepseek-harness",
@@ -51,10 +51,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/PLACEHOLDER/dsh-memory.git"
+    "url": "https://github.com/PLACEHOLDER/dsh-tide.git"
   },
   "bugs": {
-    "url": "https://github.com/PLACEHOLDER/dsh-memory/issues"
+    "url": "https://github.com/PLACEHOLDER/dsh-tide/issues"
   },
-  "homepage": "https://github.com/PLACEHOLDER/dsh-memory#readme"
+  "homepage": "https://github.com/PLACEHOLDER/dsh-tide#readme"
 }

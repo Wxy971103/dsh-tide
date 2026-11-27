@@ -1,4 +1,4 @@
 - insert:
     - id: memory
-      name: dsh-memory
+      name: dsh-tide
       config: {}

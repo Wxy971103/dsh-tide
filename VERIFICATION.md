@@ -6,7 +6,7 @@
 复现全部自动化测试：
 
 ```bash
-cd /data/dsh/home/temp/dsh-memory && npm test        # 65 项，全绿
+cd /data/dsh/home/temp/dsh-tide && npm test        # 65 项，全绿
 ```
 
 | # | 验收项 | 证据 |
@@ -109,5 +109,5 @@ Panel 的第四个参数，`children` 于是成了数组；`Panel` 里 `children
 
 **证据**：`node /data/dsh/home/temp/rendercheck/check.mjs` 依次点开六个 tab 全部渲染成功
 （overview 1373 字 / entries 1579 / merges 1778 / conflicts 1963 / deletions 2034 / ledger 2158，样例数据里带冲突文件、备份、台账轮次），
-无 `PANEL_BUG` 日志；线上 3080 的 `plugins/??dsh-memory/client.js&rev=51a6069c291d` 返回
+无 `PANEL_BUG` 日志；线上 3080 的 `plugins/??dsh-tide/client.js&rev=51a6069c291d` 返回
 55051 字节（gzip 后 53610 = 本地 53543 + 67 字节 sourceMappingURL），内容包含 `PanelBoundary`。

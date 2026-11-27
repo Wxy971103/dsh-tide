@@ -1,21 +1,28 @@
-# dsh-memory
+# dsh-tide
 
-DeepSeek Harness 的长期记忆插件：一个可读、可改、可带走的记忆库，加上有预算上限的注入、八个记忆工具、`/memory` 命令和 `dsh-memory` CLI。
+DeepSeek Harness 的长期记忆插件：一个可读、可改、可带走的记忆库，加上有预算上限的注入、九个记忆工具、`/memory` 命令和 `dsh-tide` CLI。
 
 记忆不是黑盒向量库——每条记忆都是一个带 frontmatter 的 Markdown 文件，放在 `$DSH_HOME/memory/` 这个独立 git 仓库里，你可以直接看、直接改、直接 `git log`。
+
+## 名字
+
+- 包 / 仓库：`dsh-tide`（潮汐：记忆像潮水，涨落有序——注入有预算，退潮时退回文件里，要用再捞）。
+- 命令与工具名保持 `memory_*` / `/memory` / `dsh-tide`，与插件版本解耦，换名字不影响已有会话里的调用。
+- AGENTS.md 区块的标记行仍是 `<!-- dsh-memory:begin … -->`：这是已经落在用户文件里的格式，改名会认不出旧区块，所以按兼容保留。
+- 设置页路由仍是 `/memory/api`。
 
 ## 安装
 
 ```bash
 # 从本地目录安装（推荐先看一眼 cordis.patch.yml）
-dsh plugin --profile web add /path/to/dsh-memory
+dsh plugin --profile web add /path/to/dsh-tide
 dsh --profile web "你好"        # 首次运行会初始化记忆库
 ```
 
 或者作为 bundle 安装：
 
 ```bash
-dsh plugin install-bundle /path/to/dsh-memory
+dsh plugin install-bundle /path/to/dsh-tide
 ```
 
 插件只依赖 Node 内置模块，装到 profile 的 `node_modules` 后不需要额外构建步骤。
@@ -109,7 +116,7 @@ provenance:
 | --- | --- |
 | 设置页 | 「记忆」→「我是谁 / 用户」右侧「编辑」，改完点保存 |
 | 聊天命令 | `/memory portrait` 查看；`/memory portrait user 王总，全栈工程师…` 重写 |
-| CLI | `dsh-memory portrait identity "…"` |
+| CLI | `dsh-tide portrait identity "…"` |
 | agent 工具 | `memory_portrait(target, text)`，注入块末尾的写入契约会提醒模型做这件事 |
 
 **为什么画像不是越长越好**：这两段每轮都注入，字数直接变成每轮的固定成本；而且画像一旦长成档案，就会和条目重复、各自变旧。规则是：**画像只放长期不变的身份与口味**（谁、什么水平、怎么合作），具体项目状态、技术细节、踩过的坑都写条目，需要时 `memory_recall` 捞。
@@ -190,13 +197,13 @@ POST /memory/api/action     { action, id?, …, confirm? }
 ## CLI
 
 ```bash
-dsh-memory status
-dsh-memory recall 部署
-dsh-memory export ~/memory-export.tar.gz
-dsh-memory import ~/other-host.tar.gz --dry-run   # 先看计划再落地
+dsh-tide status
+dsh-tide recall 部署
+dsh-tide export ~/memory-export.tar.gz
+dsh-tide import ~/other-host.tar.gz --dry-run   # 先看计划再落地
 ```
 
-`dsh-memory import` 默认是三方合并：以"上次与该主机同步时的一致状态"为基线，只有一方改动的自动前进，双方都改的落到 `conflicts/`，`identity`/`user` 永不自动合并。导入前自动备份，任何一步校验失败就整体不动。
+`dsh-tide import` 默认是三方合并：以"上次与该主机同步时的一致状态"为基线，只有一方改动的自动前进，双方都改的落到 `conflicts/`，`identity`/`user` 永不自动合并。导入前自动备份，任何一步校验失败就整体不动。
 
 ## 配置
 
@@ -205,7 +212,7 @@ dsh-memory import ~/other-host.tar.gz --dry-run   # 先看计划再落地
 ```yaml
 - insert:
     - id: memory
-      name: dsh-memory
+      name: dsh-tide
       config:
         budget: 4000              # 注入总预算（1500–6000 字）
         portraitIdentity: 350     # 「我是谁」上限（60–2000 字）
@@ -228,7 +235,7 @@ dsh-memory import ~/other-host.tar.gz --dry-run   # 先看计划再落地
 
 ```markdown
 <!-- dsh-memory:begin v1 sha=… -->
-## 长期记忆（由 dsh-memory 生成，勿手改）
+## 长期记忆（由 dsh-tide 生成，勿手改）
 身份：…
 硬规则：
 1. …
@@ -250,7 +257,7 @@ dsh-memory import ~/other-host.tar.gz --dry-run   # 先看计划再落地
 
 4. **自己写的区块被自己判成"手改"**：区块头的 sha 原本按未裁剪的原文算，而读回来校验时按去掉尾部空白的内容算，两者不等——于是第一次投影成功后，**之后每一次刷新都被当成"用户手改过"而跳过**，只留一条 warning。表现就是画像改了、AGENTS.md 一直停在「身份：（未设置）」。现在写入和校验用同一段文本，并且兼容旧版本写下的哈希（一次迁移机会），另加了一条"会话中途改画像、回合结束文件必须变"的回归测试。
 
-改动宿主侧代码（`lib/`）要重启 `dsh web`，或在插件管理里把 dsh-memory 关掉再打开；只改 `client.js` 的话，页面下次请求就拿到新内容。
+改动宿主侧代码（`lib/`）要重启 `dsh web`，或在插件管理里把 dsh-tide 关掉再打开；只改 `client.js` 的话，页面下次请求就拿到新内容。
 
 ## 台账
 
@@ -267,7 +274,7 @@ npm test     # 69 项：单测、假 ctx 生命周期、导出导入、设置页
 | 文件 | 覆盖什么 |
 |---|---|
 | `test/smoke.test.mjs` | 存储、四道门禁、渲染预算与截断、P0 预算拒绝、P1 溢出下沉与块 sha 稳定（5 轮）、归档/硬删/恢复与墓碑、取代链、git 提交身份、无 git 可用、手改外部修改检测、配置夹取 |
-| `test/harness.test.mjs` | 假 ctx 装载：八个工具与 `/memory` 命令注册、recall 往返与 1500 字上限、注入形状与唯一 id（连续两次未消费的注入不冲突）、台账逐字节一致、compact 重注入、子 agent 跳过与 `agent: sub` 标记、注入失败可见、AGENTS.md 幂等与手改拒绝、lossless JSON |
+| `test/harness.test.mjs` | 假 ctx 装载：九个工具与 `/memory` 命令注册、recall 往返与 1500 字上限、注入形状与唯一 id（连续两次未消费的注入不冲突）、台账逐字节一致、compact 重注入、子 agent 跳过与 `agent: sub` 标记、注入失败可见、AGENTS.md 幂等与手改拒绝、lossless JSON |
 | `test/transfer.test.mjs` | 导出包往返与校验、重复导入幂等、双侧改动进冲突、篡改包被拒、单例冲突、备份裁剪与镜像回滚、单文件导出、墓碑（硬删不复活 / 删除冲突）、两库合并 |
 | `test/api.test.mjs` | 设置页接口：概览计数与 git 诚实、确认/归档/恢复/硬删（含二次确认与墓碑）、冲突裁决（采用/保留）、坏包被拒、坏文件告警、台账（含注入失败行）、合并时间线、导出包与单文件、单例改写、跨进程可见性 |
 | `test/client.test.mjs` | 浏览器端静态契约：语法、只 `require('react')`、只注册 `settings.section`、无字面颜色、主题 token 白名单、中英字典键齐全且无孤儿键、只打自己的接口前缀、每个 `h(Panel, …)` 恰好三个参数、错误边界在位（单个面板崩掉不会整页空白） |
@@ -275,8 +282,8 @@ npm test     # 69 项：单测、假 ctx 生命周期、导出导入、设置页
 想在真实宿主里看一眼页面：
 
 ```bash
-DSH_HOME=/tmp/dsh-memory-try dsh plugin add /path/to/dsh-memory
-DSH_HOME=/tmp/dsh-memory-try dsh web --port 3457 --host 127.0.0.1 --no-open
+DSH_HOME=/tmp/dsh-tide-try dsh plugin add /path/to/dsh-tide
+DSH_HOME=/tmp/dsh-tide-try dsh web --port 3457 --host 127.0.0.1 --no-open
 # 日志第一行给出带 token 的地址，打开后进 设置 → 记忆
 ```
 
@@ -306,7 +313,7 @@ node lib/cli.js export --flat ~/memory.md
 - 回合结束：块内容变了 → 第二次注入出现在同一会话里（"记忆快照已更新…"），台账 `turn-002.json`；AGENTS.md 投影同步落盘（271 字节，含 begin/end 标记）。
 - 模型自己学会了把教训升为规则：「可以把这条教训升为规则（P1/P2，需你确认后才会注入）」。
 
-页面侧在真实 `dsh web` 宿主上验证过：模块清单与 `plugins/??dsh-memory/client.js&rev=…` 投递、`/memory/api/overview`、`/entries`、`/ledger`、`/merges`、导出与导入计划、冲突裁决、硬删墓碑，以及"另一个进程写入后页面立刻看到"。
+页面侧在真实 `dsh web` 宿主上验证过：模块清单与 `plugins/??dsh-tide/client.js&rev=…` 投递、`/memory/api/overview`、`/entries`、`/ledger`、`/merges`、导出与导入计划、冲突裁决、硬删墓碑，以及"另一个进程写入后页面立刻看到"。
 
 逐项验收对照（A1–A31）见 `VERIFICATION.md`。
 
@@ -319,4 +326,4 @@ node lib/cli.js export --flat ~/memory.md
 
 ## 设计
 
-最初的构想与验收清单见 `dsh-memory-design.zh.md`（v0.9）。
+最初的构想与验收清单见 `dsh-tide-design.zh.md`（v0.9）。
