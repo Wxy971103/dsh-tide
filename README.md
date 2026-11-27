@@ -19,13 +19,11 @@ dsh plugin --profile web add /path/to/dsh-tide
 dsh --profile web "你好"        # 首次运行会初始化记忆库
 ```
 
-或者作为 bundle 安装：
+图形界面里也可以走「设置 → 插件」，用「安装本地插件」指向这个目录（等价的 bundle 安装流程：读 `cordis.patch.yml`，往 profile 的 `cordis.yml` 里插一行 `memory`）。
 
-```bash
-dsh plugin install-bundle /path/to/dsh-tide
-```
+插件只依赖 Node 内置模块（`node:fs`、`node:crypto`、`node:path`、`node:child_process` 等），装进 profile 后不需要构建，也不需要给 profile 加任何依赖。
 
-插件只依赖 Node 内置模块，装到 profile 的 `node_modules` 后不需要额外构建步骤。
+要求：Node ≥ 20、DSH ≥ 0.2（在 0.2.2-rc.5 上开发与验证）。git 可选——没有 git 也能用，只是少一层提交历史。
 
 ## 它在什么时候说话
 
@@ -262,6 +260,14 @@ dsh-tide import ~/other-host.tar.gz --dry-run   # 先看计划再落地
 ## 台账
 
 每次注入都在 `$DSH_HOME/memory-runs/<session>/turn-NNN.json` 留一份记录：预算用了多少、注入了哪些条目（路径 + sha + 字数）、哪些被截断以及原因、整块的 sha。注入失败时同目录会有 `error-<ts>.json`。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
+
+## 状态
+
+写完并在一台真实的 DSH 桌面上跑了三个多星期：注入、九个工具、设置页六个标签、导入导出与三方合并、AGENTS.md 投影、真实模型会话里都验证过。剩下的已知边界写在 [VERIFICATION.md](VERIFICATION.md)，包括"没有浏览器就做不了像素级验证""合并中途被 kill 的幂等性只靠设计保证"。
 
 ## 测试
 
