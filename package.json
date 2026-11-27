@@ -1,0 +1,60 @@
+{
+  "name": "dsh-memory",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Long-term memory for DeepSeek Harness: a durable memory base, budgeted injection, eight memory tools, and a settings page.",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cli": "./lib/cli.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "VERIFICATION.md",
+    "LICENSE",
+    "scripts"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings-shell"
+      ]
+    }
+  },
+  "bin": {
+    "dsh-memory": "./lib/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/smoke.test.mjs test/harness.test.mjs test/transfer.test.mjs test/api.test.mjs test/client.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "dsh-memory contributors",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "memory",
+    "agent",
+    "long-term-memory"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PLACEHOLDER/dsh-memory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PLACEHOLDER/dsh-memory/issues"
+  },
+  "homepage": "https://github.com/PLACEHOLDER/dsh-memory#readme"
+}

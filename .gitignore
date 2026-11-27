@@ -1,0 +1,7 @@
+node_modules/
+*.log
+*.tar.gz
+.DS_Store
+memory-flat-*.md
+memory-export-*.tar.gz
+secrets/
