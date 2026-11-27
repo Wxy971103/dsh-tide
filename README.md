@@ -1,5 +1,7 @@
 # dsh-tide
 
+[![test](https://github.com/Wxy971103/dsh-tide/actions/workflows/test.yml/badge.svg)](https://github.com/Wxy971103/dsh-tide/actions/workflows/test.yml) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 DeepSeek Harness 的长期记忆插件：一个可读、可改、可带走的记忆库，加上有预算上限的注入、九个记忆工具、`/memory` 命令和 `dsh-tide` CLI。
 
 记忆不是黑盒向量库——每条记忆都是一个带 frontmatter 的 Markdown 文件，放在 `$DSH_HOME/memory/` 这个独立 git 仓库里，你可以直接看、直接改、直接 `git log`。
